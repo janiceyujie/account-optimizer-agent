@@ -44,7 +44,7 @@ Inside `backend/`, calculators are pure functions in their own package, and the 
 
 ## Commands
 
-The backend is a Python 3.13 project managed with [uv](https://docs.astral.sh/uv/), in `backend/`. Run everything from `backend/`:
+The backend is a Python 3.15 project managed with [uv](https://docs.astral.sh/uv/), in `backend/`. Run everything from `backend/`:
 
 ```bash
 uv sync                      # install dependencies into backend/.venv
