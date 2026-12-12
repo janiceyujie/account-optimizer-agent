@@ -36,7 +36,7 @@ eval(agent): add argument accuracy check for tool calls
   - **Why** it changed
   - **How it was verified** (tests, eval run, manual check)
 - CI must pass before merging: `ruff`, `mypy` and `pytest`.
-- **PRs that change prompts, tools or models must attach eval results from before and after the change**, so every behavior change is backed by data.
+- Run evals selectively, when a change is substantial: switching models, rewriting a system prompt, or redesigning tool definitions. Small tweaks (wording, a typo, a minor parameter) do not need an eval run. When evals are run, include the before and after results in the PR.
 
 ## Core principle: the model never does math
 

@@ -62,8 +62,8 @@ pytest
 - Commit messages follow Conventional Commits: `feat(calc): add 401k remaining room`.
 - PRs are squash-merged. The description covers what, why and how it was verified.
 - `ruff`, `mypy` and `pytest` must pass.
-- When a change touches prompts, tool definitions or model choice, run the relevant evals before and after and include both results in the PR.
-- Add or update evals together with every new feature.
+- Run evals selectively, when a change is substantial: switching models, rewriting a system prompt, or redesigning tool definitions. Small tweaks (wording, a typo, a minor parameter) do not need an eval run. When evals are run, include the before and after results in the PR.
+- When a new feature changes what the agent can do, add eval questions for it.
 - Tag the end of each roadmap stage (`v0.1.0`, `v0.2.0`, ...).
 
 ## Data and secrets
