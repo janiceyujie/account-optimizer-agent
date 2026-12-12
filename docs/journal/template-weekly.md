@@ -4,7 +4,6 @@
 - 
 
 ## Numbers
-- Hours spent:
 - Eval score changes (which component, which model, from what to what):
 - Model spend:
 

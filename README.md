@@ -1,6 +1,6 @@
 # account-optimizer-agent
 
-An AI assistant that helps people working in the US on an H-1B visa decide how much to put into which retirement and investment account, with every number computed by tested code and every rule cited from an official source.
+An AI assistant that helps people working in the US on an H-1B visa discover which accounts and strategies are available to them and decide how much to put where, with every number computed by tested code and every rule cited from an official source.
 
 > **Not financial, tax or legal advice.** This is a personal learning project. All results are estimates for educational purposes only. Rules and limits change every year; always check the official sources and talk to a qualified professional before making decisions.
 
@@ -15,7 +15,15 @@ Ask questions in plain language, such as:
 - "How much tax will I owe on my RSU vest if withholding is only 22%?"
 - "What happens to my HSA and 401(k) if I change from F-1 to H-1B, or leave the US?"
 
-Accounts covered: 401(k) pre-tax and Roth, Roth IRA (including backdoor), mega backdoor Roth, HSA, ESPP and RSU.
+It also surfaces options you did not ask about, such as an after-tax 401(k) you did not know your plan allows, or HSA room left this year.
+
+Accounts and strategies in scope (not a fixed list; more are added as they become relevant):
+
+- **Employer plans**: 401(k) pre-tax, Roth 401(k), after-tax 401(k) for mega backdoor Roth, employer match
+- **IRAs**: traditional, Roth, backdoor Roth
+- **Health and benefits**: HSA, health FSA, dependent care FSA, commuter benefits
+- **Equity compensation**: ESPP, RSU
+- **Other**: 529 plans, HYSA, taxable brokerage
 
 ## How it works
 

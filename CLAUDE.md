@@ -4,7 +4,17 @@ Guidance for Claude Code when working in this repository.
 
 ## Project overview
 
-`account-optimizer-agent` is an AI assistant that helps people working in the US on an H-1B visa decide how much to contribute to which account: 401(k) pre-tax and Roth, Roth IRA, mega backdoor Roth, HSA, ESPP and RSU. It is a personal learning project for AI engineering (tool use, RAG, evals, model comparison, MCP). Results are estimates only, never financial advice.
+`account-optimizer-agent` is an AI assistant that helps people working in the US on an H-1B visa find out which accounts and strategies are available to them and how much to put where. It is a personal learning project for AI engineering (tool use, RAG, evals, model comparison, MCP). Results are estimates only, never financial advice.
+
+It is not limited to a fixed list of accounts. The goal is to help users discover every option available to them, including ones they may not know about, such as:
+
+- Employer plans: 401(k) pre-tax, Roth 401(k), after-tax 401(k) (mega backdoor Roth, in-plan conversion), employer match
+- IRAs: traditional, Roth, backdoor Roth
+- Health and benefits: HSA, health FSA, dependent care FSA, commuter benefits
+- Equity compensation: ESPP, RSU
+- Other: 529 plans, HYSA, taxable brokerage accounts
+
+When adding features, prefer surfacing applicable options the user has not asked about over answering only the narrow question.
 
 See [README.md](README.md) for the architecture and roadmap, and [docs/decisions/](docs/decisions/README.md) for the reasoning behind major choices.
 
