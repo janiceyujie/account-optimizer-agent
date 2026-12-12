@@ -44,14 +44,23 @@ Inside `backend/`, calculators are pure functions in their own package, and the 
 
 ## Commands
 
-No code exists yet. Update this section when the project is scaffolded. Expected checks, which CI also runs:
+The backend is a Python 3.15 project managed with [uv](https://docs.astral.sh/uv/), in `backend/`. Run everything from `backend/`:
 
 ```bash
-ruff check .
-ruff format --check .
-mypy .
-pytest
+uv sync                      # install dependencies into backend/.venv
+uv add <package>             # add a runtime dependency (uv add --dev for tooling)
+uv run ruff check .          # lint
+uv run ruff format --check . # format check (drop --check to apply)
+uv run mypy                  # type check (strict, configured in pyproject.toml)
+uv run pytest                # tests
+uv run account-optimizer     # CLI entry point
 ```
+
+CI (`.github/workflows/ci.yml`) runs the four checks on every pull request.
+
+Package layout under `backend/src/account_optimizer/`: `agent/` (chat agent), `llm/` (model layer), `calculators/` (pure functions), `mcp_server/` (MCP server; not named `mcp` to avoid shadowing the SDK), `api/` (FastAPI), `cli.py`. Tests live in `backend/tests/`.
+
+A Claude Code hook in `.claude/settings.json` runs `ruff check --fix` and `ruff format` on each Python file under `backend/` after Claude edits it. It never blocks an edit; remaining lint errors still need fixing.
 
 ## Workflow rules
 
