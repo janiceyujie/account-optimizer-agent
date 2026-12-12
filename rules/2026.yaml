@@ -1,6 +1,7 @@
 # Rule values for tax year 2026.
 #
-# Every value records its tax year and an official source URL (CLAUDE.md principle 2).
+# The top-level tax_year applies to every value; each value records an official source URL
+# (CLAUDE.md principle 2). The loader checks tax_year against the file name.
 # Figures come from IRS Notice 2025-67 (cost-of-living adjustments for 2026), as published on
 # the IRS pages linked below. Estimates only, not financial, tax or legal advice.
 
@@ -10,7 +11,6 @@ rules:
   401k_elective_deferral_limit:
     value: 24500
     unit: USD
-    tax_year: 2026
     irc_section: "402(g)(1)"
     description: >-
       Maximum employee elective deferrals (pre-tax plus Roth) to 401(k), 403(b), most 457
@@ -20,7 +20,6 @@ rules:
   401k_catch_up_limit_age_50:
     value: 8000
     unit: USD
-    tax_year: 2026
     irc_section: "414(v)(2)(B)(i)"
     description: >-
       Additional catch-up deferrals for participants who are age 50 or older by the end of the
@@ -30,7 +29,6 @@ rules:
   401k_catch_up_limit_age_60_to_63:
     value: 11250
     unit: USD
-    tax_year: 2026
     irc_section: "414(v)(2)(E)"
     description: >-
       Higher catch-up limit (SECURE 2.0) for participants who are age 60, 61, 62 or 63 by the
@@ -40,7 +38,6 @@ rules:
   roth_catch_up_wage_threshold:
     value: 150000
     unit: USD
-    tax_year: 2026
     irc_section: "414(v)(7)(A)"
     description: >-
       SECURE 2.0 section 603. If a participant's FICA wages (section 3121(a)) for the preceding
@@ -52,7 +49,6 @@ rules:
   401k_annual_additions_limit:
     value: 72000
     unit: USD
-    tax_year: 2026
     irc_section: "415(c)(1)(A)"
     description: >-
       Maximum total annual additions to one employer's defined contribution plans: employee
@@ -63,7 +59,6 @@ rules:
   401k_compensation_limit:
     value: 360000
     unit: USD
-    tax_year: 2026
     irc_section: "401(a)(17)"
     description: >-
       Maximum annual compensation that may be taken into account for plan contributions.
@@ -72,7 +67,6 @@ rules:
   ira_contribution_limit:
     value: 7500
     unit: USD
-    tax_year: 2026
     irc_section: "219(b)(5)(A)"
     description: >-
       Maximum combined contributions to traditional and Roth IRAs.
@@ -81,7 +75,6 @@ rules:
   ira_catch_up_limit_age_50:
     value: 1100
     unit: USD
-    tax_year: 2026
     irc_section: "219(b)(5)(B)"
     description: >-
       Additional IRA catch-up contribution for individuals age 50 or older.

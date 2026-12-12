@@ -15,7 +15,6 @@ def _file(**overrides: Any) -> dict[str, Any]:
     rule: dict[str, Any] = {
         "value": 100,
         "unit": "USD",
-        "tax_year": 2026,
         "source": IRS_URL,
         "description": "Example",
     }
@@ -70,7 +69,6 @@ def test_decimal_string_value_is_exact() -> None:
         ({"tax_year": 2025, "rules": {}}, "tax_year"),
         ({"tax_year": 2026, "rules": {}}, "non-empty"),
         (_file(source="https://example.com/limits"), "not an official URL"),
-        (_file(tax_year=2025), "expected 2026"),
         (_file(value=1.5), "integer or a decimal string"),
         (_file(value=True), "integer or a decimal string"),
     ],

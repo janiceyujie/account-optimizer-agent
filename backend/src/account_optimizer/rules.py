@@ -27,7 +27,10 @@ class RuleDataError(ValueError):
 
 @dataclass(frozen=True)
 class RuleValue:
-    """One rule value with the tax year it applies to and where it comes from."""
+    """One rule value with the tax year it applies to and where it comes from.
+
+    ``tax_year`` comes from the rule file's top-level ``tax_year``, not from each entry.
+    """
 
     key: str
     value: Decimal
@@ -78,11 +81,9 @@ def parse_rules(data: Any, tax_year: int) -> RuleSet:
 def _parse_value(key: str, raw: Any, tax_year: int) -> RuleValue:
     if not isinstance(raw, dict):
         raise RuleDataError(f"Rule {key!r} must be a mapping")
-    for field in ("value", "unit", "tax_year", "source", "description"):
+    for field in ("value", "unit", "source", "description"):
         if field not in raw:
             raise RuleDataError(f"Rule {key!r} is missing {field!r}")
-    if raw["tax_year"] != tax_year:
-        raise RuleDataError(f"Rule {key!r} has tax_year {raw['tax_year']!r}, expected {tax_year}")
     source = str(raw["source"])
     if not source.startswith(OFFICIAL_SOURCE_PREFIXES):
         raise RuleDataError(f"Rule {key!r} source is not an official URL: {source}")
