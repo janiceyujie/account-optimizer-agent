@@ -20,30 +20,27 @@ See [README.md](README.md) for the architecture and roadmap, and [docs/decisions
 
 ## Non-negotiable principles
 
-1. **The model never does math.** Every amount is computed by a pure Python function in `calculators/` and covered by unit tests. The LLM only interprets the question, selects tools, fills in arguments and explains results. Never write prompts or code that ask a model to compute numbers. ([ADR-0002](docs/decisions/0002-llm-does-not-calculate.md))
+1. **The model never does math.** Every amount is computed by a pure Python function in the `backend/` calculators package and covered by unit tests. The LLM only interprets the question, selects tools, fills in arguments and explains results. Never write prompts or code that ask a model to compute numbers. ([ADR-0002](docs/decisions/0002-llm-does-not-calculate.md))
 2. **Every rule has a year and a source.** Each limit or rule value records its tax year and an official URL (IRS, SSA, USCIS). Tool responses include the source, the year and an "estimate only" note, because MCP clients may show them without our own agent in between. ([ADR-0003](docs/decisions/0003-mcp-server-entry.md))
 3. **Say "not sure" without a source.** If retrieval finds no official source, answer that it is uncertain instead of guessing.
 4. **Calculators are pure functions.** Input: a profile and rule values. Output: a result, the calculation steps and the rule values used. No network, no model calls, no database access.
-5. **The agent talks only to our model layer** (`llm/`), never to a provider SDK directly, so models can be swapped and compared with the same evals.
+5. **The agent talks only to our model layer**, never to a provider SDK directly, so models can be swapped and compared with the same evals.
 
-## Planned layout
+## Repository layout
+
+One monorepo ([ADR-0001](docs/decisions/0001-initial-tech-choices.md)). Planned top-level folders:
 
 ```
-api/          FastAPI: routes, auth (Clerk JWT), user data
-web/          React + Vite + TypeScript mobile-first PWA
-agent/        Chat agent, tool definitions, system prompts
-llm/          Model layer: one interface over Claude and OpenAI; logs cost and latency
-mcp_server/   MCP server exposing calculators and rule retrieval
-calculators/  Pure Python calculators, one file per calculation
-rules/        Yearly rule data (e.g. 2026.yaml) with source URLs
-knowledge/    Stage 3+: official documents, chunking, pgvector ingestion
-ingest/       Stage 6+: paystub parsing and PII redaction
-db/           Schema and migrations (Postgres + pgvector)
+backend/      Python: FastAPI API, chat agent, model layer (Claude + OpenAI),
+              calculators, CLI, MCP server, data import, DB migrations, unit tests
+frontend/     React + Vite + TypeScript mobile-first PWA (from Stage 2)
+rules/        Yearly rule data as YAML (e.g. 2026.yaml), each value with tax year
+              and official source URL; versioned in the repo, not in the database
 evals/        Per-component questions, scoring scripts, model comparison reports
-tests/        Unit tests
+docs/         Architecture decision records and weekly journal
 ```
 
-Directories are created as each stage needs them.
+Inside `backend/`, calculators are pure functions in their own package, and the agent calls providers only through the model layer. Directories are created as each stage needs them.
 
 ## Commands
 

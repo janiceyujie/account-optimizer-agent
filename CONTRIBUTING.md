@@ -40,7 +40,7 @@ eval(agent): add argument accuracy check for tool calls
 
 ## Core principle: the model never does math
 
-All numbers come from pure Python functions in `calculators/` with unit tests. The LLM only understands the question, picks a tool, fills in arguments and explains the result. Do not add prompts that ask a model to calculate amounts. See [ADR-0002](docs/decisions/0002-llm-does-not-calculate.md).
+All numbers come from pure Python functions in the `backend/` calculators package with unit tests. The LLM only understands the question, picks a tool, fills in arguments and explains the result. Do not add prompts that ask a model to calculate amounts. See [ADR-0002](docs/decisions/0002-llm-does-not-calculate.md).
 
 Every rule value (limit, threshold, rate) records its tax year and an official source URL.
 

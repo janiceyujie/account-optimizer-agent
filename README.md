@@ -103,6 +103,20 @@ flowchart LR
 
 Reasons and alternatives for each choice: [ADR-0001](docs/decisions/0001-initial-tech-choices.md).
 
+## Repository layout
+
+One monorepo for backend and frontend, so API changes and regenerated frontend types ship together.
+
+```
+backend/      Python: FastAPI API, chat agent, model layer (Claude + OpenAI),
+              calculators, CLI, MCP server, data import, DB migrations, unit tests
+frontend/     React + Vite + TypeScript mobile-first PWA (from Stage 2)
+rules/        Yearly rule data as YAML (e.g. 2026.yaml), each value with tax year
+              and official source URL; versioned in the repo, not in the database
+evals/        Per-component questions, scoring scripts, model comparison reports
+docs/         Architecture decision records and weekly journal
+```
+
 ## Roadmap
 
 | Stage | Feature | Status |

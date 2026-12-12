@@ -10,6 +10,7 @@ This is an investment-account assistant for people working in the US on an H-1B 
 
 | Area | Choice | Main reason | Not chosen |
 | --- | --- | --- | --- |
+| Repository | One monorepo: `backend/`, `frontend/`, `rules/`, `evals/`, `docs/` | API changes and regenerated frontend types land in one PR; one link for the portfolio; Claude Code sees both sides; Render and Vercel can each deploy from a subfolder | Separate frontend and backend repos |
 | Backend | Python + FastAPI | The AI ecosystem lives in Python; Pydantic generates an OpenAPI spec, so frontend types can be generated | Full-stack Next.js |
 | Frontend | React (Vite, TypeScript), mobile-first PWA | Most familiar; can be added to the home screen and upload photos straight from the camera | Native app |
 | Build order | CLI first in Stage 1, UI in Stage 2 | Get the calculators, tool use and evals working end to end first | Starting with a web app |
