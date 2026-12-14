@@ -1,5 +1,6 @@
 """Tests for the 401(k) remaining-room calculator, using fictional profiles and 2026 limits."""
 
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
@@ -102,6 +103,8 @@ def test_result_carries_rules_with_year_and_source(rules: RuleSet) -> None:
     keys = [rule.key for rule in result.rules_used]
     assert keys == [
         "401k_elective_deferral_limit",
+        "401k_catch_up_higher_limit_min_age",
+        "401k_catch_up_higher_limit_max_age",
         "401k_catch_up_limit_age_60_to_63",
         "roth_catch_up_wage_threshold",
         "401k_annual_additions_limit",
@@ -116,8 +119,38 @@ def test_result_carries_rules_with_year_and_source(rules: RuleSet) -> None:
 def test_no_catch_up_rule_used_under_50(rules: RuleSet) -> None:
     result = remaining_401k_room(Profile401k(30, D(0)), rules)
 
-    assert all("catch_up" not in rule.key for rule in result.rules_used)
+    keys = [rule.key for rule in result.rules_used]
+    assert keys == [
+        "401k_elective_deferral_limit",
+        "401k_catch_up_min_age",
+        "401k_annual_additions_limit",
+    ]
     assert not any("Catch-up" in note for note in result.notes)
+
+
+def test_age_50_catch_up_cites_its_age_rule(rules: RuleSet) -> None:
+    result = remaining_401k_room(Profile401k(55, D(0)), rules)
+
+    keys = [rule.key for rule in result.rules_used]
+    assert keys[:3] == [
+        "401k_elective_deferral_limit",
+        "401k_catch_up_min_age",
+        "401k_catch_up_limit_age_50",
+    ]
+
+
+def _with_value(rules: RuleSet, key: str, value: int) -> RuleSet:
+    values = dict(rules.values)
+    values[key] = replace(values[key], value=D(value))
+    return replace(rules, values=values)
+
+
+def test_catch_up_ages_come_from_rule_data(rules: RuleSet) -> None:
+    # A hypothetical law change: catch-up starts at 55. No code change should be needed.
+    changed = _with_value(rules, "401k_catch_up_min_age", 55)
+
+    assert remaining_401k_room(Profile401k(54, D(0)), changed).elective_deferral_limit == D(24500)
+    assert remaining_401k_room(Profile401k(55, D(0)), changed).elective_deferral_limit == D(32500)
 
 
 @pytest.mark.parametrize(

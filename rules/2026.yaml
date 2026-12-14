@@ -35,6 +35,33 @@ rules:
       end of the calendar year. Applies instead of the age-50 catch-up limit.
     source: https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
 
+  401k_catch_up_min_age:
+    value: 50
+    unit: years
+    irc_section: "414(v)(5)(A)"
+    description: >-
+      Minimum age, reached by the end of the calendar year, to make 401(k) catch-up
+      contributions. Set by statute, not indexed to inflation.
+    source: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+
+  401k_catch_up_higher_limit_min_age:
+    value: 60
+    unit: years
+    irc_section: "414(v)(2)(E)"
+    description: >-
+      First age (SECURE 2.0) at which the higher catch-up limit applies instead of the age-50
+      limit, based on the age reached in the calendar year. Set by statute.
+    source: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+
+  401k_catch_up_higher_limit_max_age:
+    value: 63
+    unit: years
+    irc_section: "414(v)(2)(E)"
+    description: >-
+      Last age (SECURE 2.0) at which the higher catch-up limit applies. From the year a
+      participant turns 64, the age-50 catch-up limit applies again. Set by statute.
+    source: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+
   roth_catch_up_wage_threshold:
     value: 150000
     unit: USD

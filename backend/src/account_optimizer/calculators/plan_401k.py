@@ -12,8 +12,6 @@ from account_optimizer.rules import RuleSet, RuleValue
 DISCLAIMER = "Estimate only, not financial, tax or legal advice. Check the official sources."
 
 ZERO = Decimal(0)
-CATCH_UP_MIN_AGE = 50
-SUPER_CATCH_UP_AGES = range(60, 64)  # 60, 61, 62, 63 (SECURE 2.0)
 
 
 @dataclass(frozen=True)
@@ -79,17 +77,30 @@ def remaining_401k_room(profile: Profile401k, rules: RuleSet) -> Remaining401kRo
     steps.append(CalculationStep("402(g) elective deferral limit", base_limit))
 
     age = profile.age_at_year_end
+    min_age_rule = rules.get("401k_catch_up_min_age")
+    higher_min_rule = rules.get("401k_catch_up_higher_limit_min_age")
+    higher_max_rule = rules.get("401k_catch_up_higher_limit_max_age")
     catch_up = ZERO
-    if age in SUPER_CATCH_UP_AGES:
+    if higher_min_rule.value <= age <= higher_max_rule.value:
         catch_up_rule = rules.get("401k_catch_up_limit_age_60_to_63")
         catch_up = catch_up_rule.value
-        rules_used.append(catch_up_rule)
-        steps.append(CalculationStep(f"Catch-up for age {age} (ages 60-63)", catch_up))
-    elif age >= CATCH_UP_MIN_AGE:
+        rules_used.extend([higher_min_rule, higher_max_rule, catch_up_rule])
+        steps.append(
+            CalculationStep(
+                f"Catch-up for age {age} (ages {higher_min_rule.value}-{higher_max_rule.value})",
+                catch_up,
+            )
+        )
+    elif age >= min_age_rule.value:
         catch_up_rule = rules.get("401k_catch_up_limit_age_50")
         catch_up = catch_up_rule.value
-        rules_used.append(catch_up_rule)
-        steps.append(CalculationStep(f"Catch-up for age {age} (age 50+)", catch_up))
+        rules_used.extend([min_age_rule, catch_up_rule])
+        steps.append(
+            CalculationStep(f"Catch-up for age {age} (age {min_age_rule.value}+)", catch_up)
+        )
+    else:
+        # The age threshold decided "no catch-up", so it is still a rule that was used.
+        rules_used.append(min_age_rule)
 
     catch_up_must_be_roth: bool | None = None
     if catch_up:
