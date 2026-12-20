@@ -39,7 +39,7 @@ Three design rules shape the whole system:
 flowchart LR
     subgraph Entry["Entry points"]
         WEB["Mobile-first PWA<br/>React + Vite + TS"]
-        CLI["CLI<br/>(Stage 1)"]
+        CLI["CLI"]
         EXT["User's own agent<br/>Claude, ChatGPT, ..."]
     end
 
@@ -110,25 +110,16 @@ One monorepo for backend and frontend, so API changes and regenerated frontend t
 ```
 backend/      Python: FastAPI API, chat agent, model layer (Claude + OpenAI),
               calculators, CLI, MCP server, data import, DB migrations, unit tests
-frontend/     React + Vite + TypeScript mobile-first PWA (from Stage 2)
+frontend/     React + Vite + TypeScript mobile-first PWA (planned)
 rules/        Yearly rule data as YAML (e.g. 2026.yaml), each value with tax year
               and official source URL; versioned in the repo, not in the database
 evals/        Per-component questions, scoring scripts, model comparison reports
 docs/         Architecture decision records and weekly journal
 ```
 
-## Roadmap
+## Status
 
-| Stage | Feature | Status |
-| --- | --- | --- |
-| 1 | Contribution limits calculator via CLI, with Claude tool use; local MCP server | Planned |
-| 2 | Savings order (match, HSA, Roth IRA, mega backdoor) and pre-tax vs Roth; mobile web UI | Planned |
-| 3 | Rules Q&A with official sources, plus RAG over your company's 401(k) plan PDF | Planned |
-| 4 | RSU and ESPP tax estimates (under-withholding at vest, year-end amount owed) | Planned |
-| 5 | Impact of visa status changes (F-1 to H-1B, green card, leaving the US) on each account | Planned |
-| 6 | Paystub parsing to fill in year-to-date contributions, with PII redaction | Planned |
-
-Every stage ships with its own evals.
+Early development. Working today: 2026 contribution limits with IRS sources, and a tested calculator for how much more you can put into a 401(k) this year (including catch-up, the Roth catch-up rule and after-tax room). Next: a local MCP server and a CLI chat agent. See the [roadmap](docs/roadmap.md).
 
 ## Model comparison results
 

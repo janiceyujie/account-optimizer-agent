@@ -2,7 +2,7 @@
 
 `account-optimizer-agent` helps people working in the US on an H-1B visa discover which accounts and strategies are available to them and how much to put where. It is a personal learning project for AI engineering. Results are estimates only, never financial advice.
 
-When adding features, prefer surfacing applicable options the user has not asked about over answering only the narrow question. Accounts in scope and the roadmap are in [README.md](README.md); reasoning behind major choices is in [docs/decisions/](docs/decisions/README.md).
+When adding features, prefer surfacing applicable options the user has not asked about over answering only the narrow question. Accounts in scope are in [README.md](README.md), the plan in [docs/roadmap.md](docs/roadmap.md); reasoning behind major choices is in [docs/decisions/](docs/decisions/README.md).
 
 ## Non-negotiable principles
 
