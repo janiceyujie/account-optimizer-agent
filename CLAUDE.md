@@ -22,6 +22,7 @@ See [README.md](README.md) for the architecture and roadmap, and [docs/decisions
 
 1. **The model never does math.** Every amount is computed by a pure Python function in the `backend/` calculators package and covered by unit tests. The LLM only interprets the question, selects tools, fills in arguments and explains results. Never write prompts or code that ask a model to compute numbers. ([ADR-0002](docs/decisions/0002-llm-does-not-calculate.md))
 2. **Every rule has a year and a source.** Each limit or rule value records its tax year and an official URL (IRS, SSA, USCIS). Tool responses include the source, the year and an "estimate only" note, because MCP clients may show them without our own agent in between. ([ADR-0003](docs/decisions/0003-mcp-server-entry.md))
+   Never hardcode a rule value in code, even a statutory one that never changes (such as catch-up age 50); put it in `rules/<year>.yaml`.
 3. **Say "not sure" without a source.** If retrieval finds no official source, answer that it is uncertain instead of guessing.
 4. **Calculators are pure functions.** Input: a profile and rule values. Output: a result, the calculation steps and the rule values used. No network, no model calls, no database access.
 5. **The agent talks only to our model layer**, never to a provider SDK directly, so models can be swapped and compared with the same evals.
