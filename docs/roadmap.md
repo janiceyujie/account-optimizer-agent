@@ -15,7 +15,7 @@ Each stage ships with its own evals and ends with a tag (`v0.1.0` for Stage 1, a
 
 - [x] 2026 rule data with IRS sources (`rules/2026.yaml`)
 - [x] 401(k) remaining room calculator
-- [ ] Local MCP server
+- [x] Local MCP server
 - [ ] Model layer (Claude and OpenAI)
 - [ ] CLI agent with tool use
 - [ ] Evals: tool choice and argument accuracy, model comparison

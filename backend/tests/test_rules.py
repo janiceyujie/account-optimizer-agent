@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from account_optimizer.rules import RuleDataError, load_rules, parse_rules
+from account_optimizer.rules import RuleDataError, available_tax_years, load_rules, parse_rules
 
 IRS_URL = "https://www.irs.gov/example"
 
@@ -86,3 +86,10 @@ def test_missing_field_is_rejected() -> None:
     del data["rules"]["example"]["source"]
     with pytest.raises(RuleDataError, match="missing 'source'"):
         parse_rules(data, 2026)
+
+
+def test_available_tax_years_lists_yaml_files_by_year(tmp_path: Path) -> None:
+    for name in ("2027.yaml", "2026.yaml", "notes.yaml", "2025.txt"):
+        (tmp_path / name).write_text("")
+
+    assert available_tax_years(tmp_path) == [2026, 2027]
