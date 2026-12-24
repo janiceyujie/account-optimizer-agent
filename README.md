@@ -119,7 +119,30 @@ docs/         Architecture decision records and weekly journal
 
 ## Status
 
-Early development. Working today: 2026 contribution limits with IRS sources, and a tested calculator for how much more you can put into a 401(k) this year (including catch-up, the Roth catch-up rule and after-tax room). Next: a local MCP server and a CLI chat agent. See the [roadmap](docs/roadmap.md).
+Early development. Working today: 2026 contribution limits with IRS sources, and a tested calculator for how much more you can put into a 401(k) this year (including catch-up, the Roth catch-up rule and after-tax room). It is available as a local MCP server (see below). Next: a CLI chat agent. See the [roadmap](docs/roadmap.md).
+
+## Use it from Claude (MCP)
+
+The calculators run as a local MCP server. With [uv](https://docs.astral.sh/uv/) installed and this repo cloned, add it to Claude Code:
+
+```bash
+claude mcp add account-optimizer -- uv --directory /path/to/account-optimizer-agent/backend run account-optimizer-mcp
+```
+
+For Claude Desktop, add the same command to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "account-optimizer": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/account-optimizer-agent/backend", "run", "account-optimizer-mcp"]
+    }
+  }
+}
+```
+
+Then ask, for example, "I'm 55 and have put $15,000 into my 401(k) this year. How much more can I contribute?"
 
 ## Model comparison results
 

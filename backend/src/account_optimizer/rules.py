@@ -55,6 +55,11 @@ class RuleSet:
             raise RuleDataError(f"No rule {key!r} for tax year {self.tax_year}") from None
 
 
+def available_tax_years(rules_dir: Path = DEFAULT_RULES_DIR) -> list[int]:
+    """Tax years that have a rule file, oldest first."""
+    return sorted(int(path.stem) for path in rules_dir.glob("*.yaml") if path.stem.isdigit())
+
+
 def load_rules(tax_year: int, rules_dir: Path = DEFAULT_RULES_DIR) -> RuleSet:
     """Read and validate ``<rules_dir>/<tax_year>.yaml``."""
     path = rules_dir / f"{tax_year}.yaml"

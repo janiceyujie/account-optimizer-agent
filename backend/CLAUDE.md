@@ -16,6 +16,10 @@ Package `src/account_optimizer/`: `agent/` (chat agent), `llm/` (model layer), `
 
 A Claude Code hook runs `ruff check --fix` and `ruff format` on each Python file you edit here; remaining lint errors still need fixing.
 
+## MCP server
+
+`mcp_server/server.py` uses the official MCP SDK v2 (`MCPServer`, formerly FastMCP). Tools convert results with `serialization.to_jsonable` (amounts as decimal strings) and re-raise `ValueError` as `ToolError`, since other exceptions reach the client only as "Error executing tool". Test tools in-process with `mcp.Client(server)`.
+
 ## Calculators
 
 - Input: a profile and a `RuleSet`. Output: the result, the calculation steps, the `RuleValue`s used (`rules_used`) and the estimate-only disclaimer.
